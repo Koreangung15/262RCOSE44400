@@ -1,0 +1,25 @@
+\clearpage
+\section{메모리 알람}
+
+\input{memory_experiment.tex}
+\input{memory_script_code.tex}
+
+\clearpage
+\subsection{쿼리 및 알람 조건}
+전체 메모리에서 사용 가능한 메모리를 뺀 값을 \texttt{1000 * 1000}으로 나누어 사용량을 MB 단위로 계산했습니다.
+현재 인스턴스에 할당된 메모리는 2GB이기 때문에 현재 파이썬 스크립트가 목표하는 65\% 사용률인 1300MB가 실험 중에 사용될 것으로 보이므로, 
+알람은 넉넉하게 1200MB를 초과하면 조건을 만족하도록 설정하였습니다.
+\reportfigure{../screenshots/memory_alarm_rule.png}{메모리 사용량(MB) 쿼리와 1200MB 초과 알람 조건}
+
+\clearpage
+\subsection{알람 발동 및 복구}
+실험 전 약 670--690MB였던 사용량은 스크립트 실행 후 약 1430MB까지 증가하여 설정한 임계값을 초과했습니다.
+그래프의 노란 점선은 Pending, 빨간 점선은 Firing, 초록 점선은 정상 상태로 복구된 시점을 나타냅니다.
+스크립트 종료 후 사용량이 임계값 아래로 내려가면서 알람이 해소되는 과정도 확인했습니다.
+\reportfigure{../screenshots/memory_alarm_graph.png}{메모리 부하에 따른 Pending, Firing 및 정상 복구}
+
+\clearpage
+\subsection{이메일 알림 수신}
+Grafana의 이메일 Contact point를 알람 규칙에 연결하여 상태 변화에 따른 알림 수신을 확인했습니다.
+메일 목록에는 06:17의 \texttt{FIRING:1} 알림과 06:22의 \texttt{RESOLVED} 알림이 표시되어, 알람 발동과 복구가 모두 이메일로 전달되었음을 확인할 수 있습니다.
+\reportfigure{../screenshots/mail.jpg}{메모리 알람 발동(FIRING) 및 복구(RESOLVED) 이메일 수신}

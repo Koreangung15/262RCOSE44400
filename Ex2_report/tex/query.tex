@@ -1,0 +1,45 @@
+\clearpage
+\section{각 자원 통계에 쓰인 쿼리문}
+
+\begin{querybox}{CPU 사용률 (\%)}
+100 * (
+    sum by (instance) (rate(node_cpu_seconds_total{mode!="idle"}[1m]))
+) / (
+    sum by (instance) (rate(node_cpu_seconds_total[1m]))
+)
+\end{querybox}
+
+\verb|node_cpu_seconds_total|은 각 CPU가 상태별로 소비한 시간을 초 단위로 누적하는 지표입니다.
+\verb|node_cpu_seconds_total|이 누적된 지표이기 때문에, 이를 변화율로 바꿔줘야 해당 구간 내에서의 사용률을 계산할 수 있습니다.
+그러므로 \verb|rate(...[1m])|을 통해 최근 1분 동안의 초당 증가율을 계산하며, 
+\verb|sum by (instance)|를 사용하여 같은 서버에서 동작하는 모든 논리 CPU가 가질 수 있는 상태별 증가율을 합산합니다.
+이 때 분자에는 \verb|idle| 상태를 제외한 시간의 증가율을 합산하기 때문에 이를 상태 구분 없이 모든 값을 합산한 것을 분모로 취해 나눠주면
+이게 곧 CPU 사용률을 나타내는 지표가 될 수 있으며,
+100을 곱해줌으로써 백분율로 표현할 수 있게 됩니다.
+
+\begin{querybox}{메모리 사용률 (\%)}
+100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)
+\end{querybox}
+
+\verb|node_memory_*_bytes|의 형태의 메모리 지표는 측정했을 때의 순간, 각 항목에 해당하는 메모리 양을 바이트 단위로 알려주는 지표입니다.
+이 때, \verb|MemAvailable|은 현재 사용 가능한 메모리의 양, \verb|MemTotal|은 전체 메모리의 양을 나타냅니다.
+현재 측정 순간에 대한 지표만을 제공하기에 따로 \verb|rate|함수를 쓰지 않습니다.
+\\
+이를 이용해서 \verb|node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes|로 현재 사용 가능한 메모리를 전체에 대한 비율로 환산한 후,
+이걸 1에서 뺌으로써 현재 메모리 사용률로 표현하였습니다.
+마지막으로 100을 곱함으로써 백분율로 표현하도록 바꾸었습니다.
+
+\begin{querybox}{Nginx가 수락한 연결의 누적 횟수}
+nginx_connections_accepted
+\end{querybox}
+
+\verb|nginx_connections_accepted|는 Nginx가 수락한 연결의 누적 횟수를 나타내는 지표입니다.
+누적값을 그대로 조회하도록 따로 쿼리를 다른 함수로 감싸지는 않았습니다. 만약 CPU 사용률처럼 \verb|rate()| 함수를 사용한다면,
+아까 small load를 부여한 시간대에 큰 값을 가지고, 나머지 영역에서는 작은 값을 가지게 될 것으로 예상됩니다.
+
+\begin{querybox}{Nginx 누적 HTTP 요청 수}
+nginx_http_requests_total
+\end{querybox}
+
+\verb|nginx_http_requests_total|은 Nginx가 처리한 HTTP 요청 수를 누적하는 지표입니다.
+마찬가지로 누적값을 그대로 조회하도록 따로 쿼리를 건들지는 않았고, \verb|rate()|로 증가율도 동일하게 파악할 수 있을 겁니다.

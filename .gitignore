@@ -1,0 +1,9 @@
+.agents/
+.codex/
+.aws/
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.py[cod]
+build/

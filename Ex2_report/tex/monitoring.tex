@@ -1,0 +1,46 @@
+\section{모니터링 시각화 자료}
+
+% 원본 PNG를 유지하면서 네 장을 2행 2열로 배치합니다.
+% 열 폭은 48%, 그림 높이는 최대 49mm로 제한하며 원본 비율을 유지합니다.
+\begingroup
+% 설명문과 사진 사이에 약 3.5mm의 여백을 둡니다.
+\setlength{\intextsep}{10pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\parskip}{0pt}
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=49mm,keepaspectratio]{../screenshots/CPU.png}
+    \caption{CPU 사용률}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=49mm,keepaspectratio]{../screenshots/Memory.png}
+    \caption{메모리 사용률}
+  \end{minipage}
+
+  \par\vspace{1mm}
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=49mm,keepaspectratio]{../screenshots/Nginx Accpeted.png}
+    \caption{Nginx가 수락한 연결의 누적 횟수}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=49mm,keepaspectratio]{../screenshots/Nginx HTTP Request.png}
+    \caption{Nginx 누적 HTTP 요청 수}
+  \end{minipage}
+\end{figure}
+\endgroup
+
+위의 사진들은 Node Exporter가 전달하는 지표를 이용해 CPU와 Memory의 사용률에 대한 백분율로 표현한 것(Figs. 1, 2), 
+그리고 Nginx Exporter가 전달하는 Nginx가 수락한 연결의 누적 횟수 및 누적 HTTP 요청 수를 나타낸 것(Figs. 3, 4)으로 구성되어 있습니다.
+이는 ApacheBench로 요청 수 2000, 동시 요청 수 100의 Small 부하(\texttt{ab -n 2000 -c 100})를 발생시킨 구간(17:15:00--)을 포함하여 촬영했습니다.
+이 구간동안 CPU 사용률은 약 2\%에서 약 3.4\%로 상승하였고,
+메모리 사용률은 34.7\% 에서 35.9\%, 
+Nginx가 수락한 연결의 누적 횟수는 17:15:30 이후 증가하기 시작해 
+101000에서 103200로 상승하였고,
+Nginx 누적 HTTP 요청 수는 100600에서 102600로 상승하였음을 보실 수 있습니다.

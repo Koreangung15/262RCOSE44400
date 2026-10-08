@@ -1,0 +1,36 @@
+\clearpage
+\section{ApacheBench 부하 실험}
+이전 문단에 썼던 CPU Usage 쿼리를 그대로 유지한 채
+ApacheBench의 보내는 총 요청 수(\texttt{-n})와 동시에 보낼 요청 수(\texttt{-c})를 변경하여 세 단계의 부하를 비교했습니다.
+\texttt{-n}과 \texttt{-c}에 들어가는 숫자가 커질 수록, CPU 사용률이 더 크게 변함을 보실 수 있습니다.
+% 설명과 두 그래프가 같은 페이지에 들어가도록 그림의 최대 높이를 제한합니다.
+\begingroup
+\renewcommand{\reportfigure}[2]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth,height=65mm,keepaspectratio]{#1}
+    \caption{#2}
+  \end{figure}}
+
+\subsection{Small load}
+\par\noindent\verb|ab -n 2000 -c 100 http://localhost/|\par
+CPU 사용률은 약 2.3\%에서 최대 약 2.9\%까지 상승한 뒤 약 2.2\%로 내려갔으며, 상승 폭은 비교적 작았습니다.
+\reportfigure{../screenshots/small load.png}{Small 부하에서의 CPU 사용률}
+
+\subsection{Medium load}
+\par\noindent\verb|ab -n 10000 -c 500 http://localhost/|\par
+CPU 사용률은 약 2.2\%에서 최대 약 4.6\%까지 상승하여 Small 부하보다 큰 변화를 보였고, 부하 이후 약 2.5\%로 내려갔습니다.
+\reportfigure{../screenshots/medium load.png}{Medium 부하에서의 CPU 사용률}
+
+\clearpage
+\subsection{Large load}
+\par\noindent\verb|ab -n 100000 -c 1000 http://localhost/|\par
+CPU 사용률은 약 2\%에서 최대 약 20\%까지 상승하여 세 실험 중 가장 큰 변화를 보였으며, 이후 약 2.2\% 수준으로 돌아왔습니다.
+\reportfigure{../screenshots/large load.png}{Large 부하에서의 CPU 사용률}
+
+\subsection{전체 부하 비교}
+세 부하의 차이를 눈으로 확인하고자 시간축 범위를 넓게 잡아 그래프를 표시한 결과입니다.
+large load의 그래프 크기가 매우 커서 small load의 변화가 비교적 유의하게 보이지는 않네요.
+\reportfigure{../screenshots/load.png}{Small, Medium, Large 부하의 CPU 사용률 비교}
+\clearpage
+\endgroup

@@ -1,0 +1,9 @@
+build/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.aws/
+.DS_Store
+*.pdf
+!/main.pdf

@@ -1,0 +1,37 @@
+% Compile with make (pdfLaTeX + koTeX).
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+
+\newcommand{\ReportTitle}{클라우드컴퓨팅 실습 2 과제}
+\newcommand{\StudentSchool}{고려대학교 정보대학 컴퓨터학과}
+\newcommand{\StudentName}{이무궁}
+\newcommand{\StudentID}{2022320134}
+\newcommand{\SubmitDate}{\today}
+
+\input{style.tex}
+
+\begin{document}
+% 제목 영역은 문단 간격과 들여쓰기를 없애 공간을 줄입니다.
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+{\small\sffamily\color{Accent}CLOUD COMPUTING}\par
+\vspace{1mm}
+{\LARGE\bfseries\color{Ink}\ReportTitle}\par
+\vspace{2mm}
+{\small\color{Muted}\StudentSchool\enspace\StudentID\enspace\StudentName\quad\SubmitDate}\par
+\par
+\endgroup
+
+\input{overview.tex}
+\input{monitoring.tex}
+\input{query.tex}
+\input{loads.tex}
+\input{memory_alert.tex}
+
+% 본문은 여기부터 자유롭게 작성하시면 됩니다.
+% 제목: \section{...}, \subsection{...}
+% 쿼리: \begin{querybox}{...} ... \end{querybox}
+% 그림: \reportfigure{../screenshots/파일명.png}{...}
+
+\end{document}
