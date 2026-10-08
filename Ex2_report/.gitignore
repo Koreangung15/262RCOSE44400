@@ -6,4 +6,3 @@ __pycache__/
 .aws/
 .DS_Store
 *.pdf
-!/main.pdf
